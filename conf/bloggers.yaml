@@ -1,0 +1,26 @@
+# ============================================================
+# 博主监控配置文件
+# ============================================================
+
+feishu_webhook: "https://open.feishu.cn/open-apis/bot/v2/hook/489103b4-b37f-49ac-8756-816af7c4620a"
+
+# ============================================================
+# 博主列表
+# ============================================================
+
+bloggers:
+
+  - name: "老talk"
+    platform: "weibo"
+    creator_id: "5872251960"
+    enabled: true
+
+  - name: "RD观测"
+    platform: "weibo"
+    creator_id: "7928198622"
+    enabled: true
+
+  - name: "投知君君买方视角"
+    platform: "douyin"
+    creator_id: "MS4wLjABAAAAsCMIUu_MVRxX0GKtrzyEoNYA2KoITYBWjPFTTvZAmGLsiTSUOydpWBbRqFDnj6Wi"
+    enabled: true

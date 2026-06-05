@@ -1,5 +1,5 @@
 httpx==0.28.1
-Pillow==12.1.0
+Pillow>=10.0.0,<12.1.0
 playwright==1.45.0
 tenacity==8.2.2
 typer>=0.12.3
@@ -28,4 +28,3 @@ motor>=3.3.0
 openpyxl>=3.1.2
 pytest>=7.4.0
 pytest-asyncio>=0.21.0
-xhshow>=0.1.9

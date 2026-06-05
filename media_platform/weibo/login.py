@@ -122,11 +122,13 @@ class WeiboLogin(AbstractLogin):
         pass
 
     async def login_by_cookies(self):
-        utils.logger.info("[WeiboLogin.login_by_qrcode] Begin login weibo by cookie ...")
+        utils.logger.info("[WeiboLogin.login_by_cookies] Begin login weibo by cookie ...")
         for key, value in utils.convert_str_cookie_to_dict(self.cookie_str).items():
-            await self.browser_context.add_cookies([{
-                'name': key,
-                'value': value,
-                'domain': ".weibo.cn",
-                'path': "/"
-            }])
+            # Add cookies for both weibo.cn and weibo.com domains
+            for domain in [".weibo.cn", ".weibo.com", ".sina.com.cn"]:
+                await self.browser_context.add_cookies([{
+                    'name': key,
+                    'value': value,
+                    'domain': domain,
+                    'path': "/"
+                }])

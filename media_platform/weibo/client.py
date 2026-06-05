@@ -23,6 +23,7 @@
 # @Desc    : Weibo crawler API request client
 
 import asyncio
+import config
 import copy
 import json
 import re
@@ -409,5 +410,9 @@ class WeiboClient(ProxyRefreshMixin):
             await asyncio.sleep(crawl_interval)
             result.extend(notes)
             crawler_total_count += 10
+            # Stop if we've reached the maximum number of notes
+            if config.CRAWLER_MAX_NOTES_COUNT > 0 and crawler_total_count >= config.CRAWLER_MAX_NOTES_COUNT:
+                utils.logger.info(f"[WeiboClient.get_all_notes_by_creator] Reached max notes count ({config.CRAWLER_MAX_NOTES_COUNT}), stopping")
+                break
             notes_has_more = notes_res.get("cardlistInfo", {}).get("total", 0) > crawler_total_count
         return result

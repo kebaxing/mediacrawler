@@ -43,7 +43,10 @@ def _patch_xhshow_a3_hash():
               对 POST 请求(content_string 含 "{"), 保持原始行为。
     相关 issue: https://github.com/Cloxl/xhshow/issues/104
     """
-    from xhshow.core.crypto import CryptoProcessor
+    try:
+        from xhshow.core.crypto import CryptoProcessor
+    except ModuleNotFoundError:
+        return
 
     _original_build = CryptoProcessor.build_payload_array
 
